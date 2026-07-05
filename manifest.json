@@ -1,0 +1,45 @@
+{
+  "manifest_version": 3,
+  "name": "Dark Souls Notification (scaffold)",
+  "description": "Scaffold: Dark Souls themed on-screen overlay for Jira. Detection hooks are UNVERIFIED / early-stage.",
+  "version": "0.1.0",
+  "icons": {
+    "16": "icon.png",
+    "32": "icon.png",
+    "48": "icon.png",
+    "128": "icon.png"
+  },
+  "action": {
+    "default_icon": {
+      "16": "icon.png",
+      "32": "icon.png",
+      "48": "icon.png",
+      "128": "icon.png"
+    },
+    "default_title": "Dark Souls Jira beta"
+  },
+  "background": {
+    "service_worker": "background.js"
+  },
+  "permissions": ["webRequest", "storage"],
+  "commands": {
+    "test_animation":{
+      "suggested_key": { "default": "Ctrl+Shift+Y"},
+      "description": "TEST Anim"
+    }
+  },
+  "host_permissions": ["https://*.atlassian.net/*"],
+  "content_scripts": [
+    {
+      "css": ["style.css"],
+      "js": ["script.js"],
+      "matches": ["https://*.atlassian.net/*", "https://*.google.com/*"]
+    }
+  ],
+  "web_accessible_resources": [
+    {
+      "matches": ["https://*.atlassian.net/*", "https://*.google.com/*"],
+      "resources": ["sound.mp3", "OptimusPrinceps.ttf"]
+    }
+  ]
+}
